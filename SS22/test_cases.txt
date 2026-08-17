@@ -1,0 +1,87 @@
+TEST 1 - REGISTER
+
+POST /api/register
+
+{
+  "username": "khang",
+  "password": "Khang123"
+}
+
+Expected: 201
+
+
+TEST 2 - DUPLICATE REGISTER
+
+POST /api/register
+
+{
+  "username": "khang",
+  "password": "Khang123"
+}
+
+Expected: 400
+"Username already exists"
+
+
+TEST 3 - LOGIN SUCCESS
+
+POST /api/login
+
+{
+  "username": "khang",
+  "password": "Khang123"
+}
+
+Expected: 200
+Receive access_token
+
+
+TEST 4 - LOGIN WRONG PASSWORD
+
+POST /api/login
+
+{
+  "username": "khang",
+  "password": "wrongpassword"
+}
+
+Expected: 401
+"Invalid username or password"
+
+
+TEST 5 - PROFILE WITH TOKEN
+
+GET /api/profile
+
+Authorization:
+Bearer <access_token>
+
+Expected: 200
+"Welcome, khang!"
+
+
+TEST 6 - PROFILE WITHOUT TOKEN
+
+GET /api/profile
+
+Expected: 401
+"Not authenticated"
+
+
+TEST 7 - PROFILE INVALID TOKEN
+
+GET /api/profile
+
+Authorization:
+Bearer abc123
+
+Expected: 401
+"Invalid token"
+
+
+TEST 8 - CHECK MYSQL
+
+USE devconnect;
+SELECT id, username, hashed_password, created_at FROM users;
+
+Password must not be stored as plaintext.
